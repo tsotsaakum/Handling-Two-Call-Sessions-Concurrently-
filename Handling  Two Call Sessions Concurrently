@@ -1,0 +1,39 @@
+1,” Core 1 handles “Call Session 2.” Each core runs an infinite loop simulating audio 
+capture, feature extraction, classification, and routing. 
+#include <stdio.h> 
+#include "pico/stdlib.h" 
+#include "pico/multicore.h" 
+// Simulated call-handling routine 
+void handle_call_session(int session_id) { 
+// 1. Capture audio packets (placeholder) 
+printf("Session %d: Capturing audio...\n", session_id); 
+sleep_ms(200); 
+// 2. Extract features 
+printf("Session %d: Extracting features...\n", session_id); 
+sleep_ms(150); 
+// 3. Run classifier 
+printf("Session %d: Classifying call type...\n", session_id); 
+sleep_ms(100); 
+// 4. Route call 
+printf("Session %d: Routed to destination handler.\n\n", session_id); 
+sleep_ms(500); 
+} 
+// Entry point for Core 1 
+void core1_main() { 
+const int session_id = 2; 
+while (true) { 
+handle_call_session(session_id); 
+} 
+} 
+int main() { 
+stdio_init_all(); 
+// Launch Core 1 to handle the second session 
+multicore_launch_core1(core1_main); 
+// Core 0 handles session 1 
+const int session_id = 1; 
+while (true) { 
+handle_call_session(session_id); 
+} 
+// (Never reached) 
+return 0; 
+}
